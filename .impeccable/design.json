@@ -1,0 +1,867 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T01:00:00Z",
+  "title": "Design System: 5-1 Rotation Tracker",
+  "seededFrom": {
+    "world": "digital-design-canon-warm-consumer-app-surface",
+    "label": "Warm Consumer App",
+    "seed": "98ca54a9ae783abf",
+    "surface": ".impeccable/surfaces/index-html.md"
+  },
+  "extensions": {
+    "colorMeta": {
+      "action": {
+        "role": "primary",
+        "displayName": "Action Orange",
+        "canonical": "#FF6A3D",
+        "dark": "#FF8056",
+        "usage": "Fill only, never read as type. Primary button, selected position chip, chosen rotation key, checked toggle, selected tutorial chip, serving pill, current progress dot, the user's own token on court, movement lines and arrowheads, and ::selection. Action Ink is the only thing that sits on it.",
+        "tonalRamp": [
+          "oklch(20% 0.07 40)",
+          "oklch(31% 0.11 40)",
+          "oklch(42% 0.15 40)",
+          "oklch(53% 0.18 40)",
+          "oklch(64% 0.20 40)",
+          "oklch(70% 0.19 40)",
+          "oklch(82% 0.12 40)",
+          "oklch(95% 0.03 40)"
+        ]
+      },
+      "action-text": {
+        "role": "primary",
+        "displayName": "Action Text",
+        "canonical": "#9E4A10",
+        "dark": "#FF8056",
+        "usage": "Type, strokes and the focus ring on paper. Active tab label and icon, selected segment label, selected map-tile label, current step chevron, in-card link, waypoint and target rings, the dashed rotation-zone box, the selected zone-hit outline, :focus-visible. A burnt amber-brown held about 36 degrees away in hue from the fault crimson (oklch hue 49 against 17) so the action voice and the fault voice can never be read as the same red. Converges with the fill on #FF8056 in dark.",
+        "tonalRamp": [
+          "oklch(18% 0.05 49)",
+          "oklch(28% 0.09 49)",
+          "oklch(38% 0.11 49)",
+          "oklch(51% 0.13 49)",
+          "oklch(62% 0.13 49)",
+          "oklch(74% 0.11 49)",
+          "oklch(86% 0.07 49)",
+          "oklch(95% 0.03 49)"
+        ]
+      },
+      "action-ink": {
+        "role": "primary",
+        "displayName": "Action Ink",
+        "canonical": "#3D1C0C",
+        "dark": "#241510",
+        "usage": "The type, tick and token label that sit on action orange. A deep warm brown, not white: white on #FF6A3D measures 2.84:1 and failed the contrast floor on the app's primary control, where this value measures 5.39:1. Darkens to #241510 in dark, where the fill lightens.",
+        "tonalRamp": [
+          "oklch(14% 0.03 45)",
+          "oklch(22% 0.05 45)",
+          "oklch(27% 0.06 45)",
+          "oklch(38% 0.08 45)",
+          "oklch(52% 0.09 45)",
+          "oklch(68% 0.07 45)",
+          "oklch(84% 0.04 45)",
+          "oklch(95% 0.02 45)"
+        ]
+      },
+      "action-soft": {
+        "role": "primary",
+        "displayName": "Action Wash",
+        "canonical": "#FFE1C6",
+        "dark": "#4A2A1D",
+        "usage": "Current but not pressed-down: active tab pad, current step row, selected map tile, current cheat-sheet row. Held visibly apart from the fault wash on purpose.",
+        "tonalRamp": [
+          "oklch(18% 0.04 62)",
+          "oklch(29% 0.06 62)",
+          "oklch(40% 0.07 62)",
+          "oklch(52% 0.07 62)",
+          "oklch(64% 0.06 62)",
+          "oklch(78% 0.05 62)",
+          "oklch(90% 0.05 62)",
+          "oklch(96% 0.02 62)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Warm Ground",
+        "canonical": "#FFF4E6",
+        "dark": "#1B1512",
+        "tonalRamp": [
+          "oklch(16% 0.015 70)",
+          "oklch(27% 0.020 70)",
+          "oklch(38% 0.025 70)",
+          "oklch(50% 0.028 70)",
+          "oklch(62% 0.030 70)",
+          "oklch(76% 0.028 70)",
+          "oklch(88% 0.024 70)",
+          "oklch(97% 0.018 70)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#FFFFFF",
+        "dark": "#271F1A"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface Tint",
+        "canonical": "#F7EBDD",
+        "dark": "#312720",
+        "tonalRamp": [
+          "oklch(17% 0.015 72)",
+          "oklch(28% 0.020 72)",
+          "oklch(39% 0.026 72)",
+          "oklch(51% 0.030 72)",
+          "oklch(63% 0.032 72)",
+          "oklch(76% 0.030 72)",
+          "oklch(88% 0.026 72)",
+          "oklch(95% 0.018 72)"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Surface Tint Pressed",
+        "canonical": "#F1E2CF",
+        "dark": "#42352C",
+        "usage": "Hover state of every control, the resting progress dot, and the ground of both neutral cheat-sheet pills."
+      },
+      "seg-on": {
+        "role": "neutral",
+        "displayName": "Segment On",
+        "canonical": "#FFFFFF",
+        "dark": "#3F3129",
+        "usage": "The selected half of a segment control and nothing else. Equals card white in light; in dark it is a lifted #3F3129 above the card value, so the thumb reads as raised against the track rather than punched out of it."
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#E7DACB",
+        "dark": "#3D3129"
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "#D9C7B0",
+        "dark": "#584838"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#2B241F",
+        "dark": "#F6ECE2",
+        "tonalRamp": [
+          "oklch(15% 0.012 60)",
+          "oklch(24% 0.014 60)",
+          "oklch(35% 0.016 60)",
+          "oklch(47% 0.018 60)",
+          "oklch(59% 0.020 60)",
+          "oklch(72% 0.018 60)",
+          "oklch(86% 0.014 60)",
+          "oklch(96% 0.008 60)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Warm Secondary Ink",
+        "canonical": "#6F625A",
+        "dark": "#BCA897",
+        "usage": "Captions, notes, role lines, inactive tab and segment labels, and the court's own 3 m line / end line / NET · OPPONENT labels."
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#8A7A6D",
+        "dark": "#A89686",
+        "usage": "The resting step chevron, ghost paths, ghost arrowheads, the mini-map net line, and the checkbox's hover edge."
+      },
+      "ok": {
+        "role": "secondary",
+        "displayName": "Legal Green",
+        "canonical": "#1F7A52",
+        "dark": "#5CC894",
+        "tonalRamp": [
+          "oklch(18% 0.05 158)",
+          "oklch(29% 0.08 158)",
+          "oklch(40% 0.10 158)",
+          "oklch(50% 0.11 158)",
+          "oklch(62% 0.11 158)",
+          "oklch(74% 0.10 158)",
+          "oklch(87% 0.07 158)",
+          "oklch(96% 0.03 158)"
+        ]
+      },
+      "ok-soft": {
+        "role": "secondary",
+        "displayName": "Legal Wash",
+        "canonical": "#DCEFE4",
+        "dark": "#1E3B2E"
+      },
+      "ok-field": {
+        "role": "secondary",
+        "displayName": "Mint Legal Field",
+        "canonical": "#8FF0D4",
+        "dark": "#7BE8C4",
+        "usage": "The fill of the computed legal standing box on the court SVG, at 82% in the tutorial and 62% in the tracker. A cool blue-leaning mint, separate from Legal Green because it sits on tan court fill at near-full opacity and must lift off it rather than tint it.",
+        "tonalRamp": [
+          "oklch(20% 0.04 173)",
+          "oklch(32% 0.06 173)",
+          "oklch(44% 0.08 173)",
+          "oklch(56% 0.09 173)",
+          "oklch(68% 0.10 173)",
+          "oklch(79% 0.10 173)",
+          "oklch(89% 0.10 173)",
+          "oklch(96% 0.03 173)"
+        ]
+      },
+      "ok-edge": {
+        "role": "secondary",
+        "displayName": "Legal Edge",
+        "canonical": "#0E6E46",
+        "dark": "#0F2E22"
+      },
+      "bad": {
+        "role": "tertiary",
+        "displayName": "Fault Crimson",
+        "canonical": "#B01E3C",
+        "dark": "#FF7D9A",
+        "usage": "The verdict badge, the fault chip, and a faulting token's tag. A cool crimson (oklch hue 17) moved off the warm-red side on purpose, so the fault voice is separable from the warm amber action voice in hue and not only in lightness.",
+        "tonalRamp": [
+          "oklch(18% 0.07 17)",
+          "oklch(28% 0.12 17)",
+          "oklch(38% 0.15 17)",
+          "oklch(49% 0.18 17)",
+          "oklch(61% 0.18 17)",
+          "oklch(74% 0.15 17)",
+          "oklch(87% 0.08 17)",
+          "oklch(96% 0.03 17)"
+        ]
+      },
+      "bad-ink": {
+        "role": "tertiary",
+        "displayName": "Fault Ink",
+        "canonical": "#FFFFFF",
+        "dark": "#2A0E15",
+        "usage": "The label that sits on a fault fill: a faulting player's token figure and the pressed fault chip. The counterpart to Action Ink, added so neither filled state carries a hardcoded #fff."
+      },
+      "bad-soft": {
+        "role": "tertiary",
+        "displayName": "Fault Wash",
+        "canonical": "#FAD2D8",
+        "dark": "#4A1C28",
+        "usage": "Verdict badge and fault chip ground. A cool rose, deliberately held apart from the warm butterscotch action wash so 'where you are now' and 'you broke a rule' never read as the same tint.",
+        "tonalRamp": [
+          "oklch(20% 0.04 8)",
+          "oklch(32% 0.06 8)",
+          "oklch(44% 0.07 8)",
+          "oklch(56% 0.07 8)",
+          "oklch(68% 0.06 8)",
+          "oklch(80% 0.06 8)",
+          "oklch(90% 0.045 8)",
+          "oklch(96% 0.02 8)"
+        ]
+      },
+      "bad-field": {
+        "role": "tertiary",
+        "displayName": "Pink Fault Field",
+        "canonical": "#FF8FA8",
+        "dark": "#FF8FA8",
+        "usage": "The fill of the legal box once it is violated, at the same 82% / 62% as the mint field. The one token that is identical in both schemes, because it has to read on tan either way.",
+        "tonalRamp": [
+          "oklch(20% 0.05 7)",
+          "oklch(32% 0.09 7)",
+          "oklch(44% 0.12 7)",
+          "oklch(56% 0.14 7)",
+          "oklch(66% 0.15 7)",
+          "oklch(78% 0.14 7)",
+          "oklch(88% 0.09 7)",
+          "oklch(96% 0.03 7)"
+        ]
+      },
+      "bad-edge": {
+        "role": "tertiary",
+        "displayName": "Fault Edge",
+        "canonical": "#8E1B32",
+        "dark": "#3A0C18"
+      },
+      "free": {
+        "role": "neutral",
+        "displayName": "Court Surround",
+        "canonical": "#F6E9D8",
+        "dark": "#241D18"
+      },
+      "court": {
+        "role": "neutral",
+        "displayName": "Court Tan",
+        "canonical": "#E0C19B",
+        "dark": "#4A3A2B",
+        "tonalRamp": [
+          "oklch(18% 0.02 68)",
+          "oklch(29% 0.03 68)",
+          "oklch(40% 0.04 68)",
+          "oklch(52% 0.05 68)",
+          "oklch(64% 0.06 68)",
+          "oklch(81% 0.05 68)",
+          "oklch(90% 0.04 68)",
+          "oklch(96% 0.02 68)"
+        ]
+      },
+      "court-line": {
+        "role": "neutral",
+        "displayName": "Court Line",
+        "canonical": "#FFFFFF",
+        "dark": "#F0E2D0"
+      },
+      "court-num": {
+        "role": "neutral",
+        "displayName": "Court Numeral",
+        "canonical": "#6E4F2E",
+        "dark": "#C2A17A",
+        "usage": "A deep saddle brown that reads against tan at numeral weight; lightened in dark against the darkened court."
+      },
+      "net": {
+        "role": "neutral",
+        "displayName": "Net",
+        "canonical": "#2B241F",
+        "dark": "#F6ECE2"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "token": "--t-6",
+        "purpose": "The app title in the top bar. One per page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "token": "--t-5",
+        "purpose": "The tutorial step title; the only headline on a tutorial card."
+      },
+      "title": {
+        "displayName": "Card Title",
+        "token": "--t-4",
+        "purpose": "Every card heading and section header; the rotation keys reuse this step at 800 as tabular numerals."
+      },
+      "body": {
+        "displayName": "Body",
+        "token": "--t-3",
+        "purpose": "Default page text, the tutorial lead at 1.55 and max 68ch, and the step row's heading at 700. Weight 500, not 400 — the ground is tinted."
+      },
+      "label": {
+        "displayName": "Label",
+        "token": "--t-3",
+        "purpose": "Button text, and the position chip's name at 800."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "token": "--t-2",
+        "purpose": "Notes, captions, callouts, tutorial points, the step counter, the live readout, tab labels, segment and chip labels, the step row's body text, the cheat-sheet table body."
+      },
+      "verdict": {
+        "displayName": "Verdict / Fine print",
+        "token": "--t-1",
+        "purpose": "The uppercase LEGAL / FAULT badge. Un-uppercased, the same step carries the position chip's role line, the map tile's R-label, table headers and the cheat-sheet pills."
+      }
+    },
+    "typeScale": {
+      "tokens": {
+        "--t-1": "11px",
+        "--t-2": "13px",
+        "--t-3": "15px",
+        "--t-4": "18px",
+        "--t-5": "21px",
+        "--t-6": "25px"
+      },
+      "ratio": "~1.18",
+      "notes": "Six steps, one ladder. Every font-size in styles.css references a token; no literal px font-size remains in CSS."
+    },
+    "svgTextScale": {
+      "unit": "court drawing units (40 per metre), not CSS px",
+      "values": [
+        {
+          "size": 22,
+          "use": "Zone numerals (.ztxt), 800, court-num."
+        },
+        {
+          "size": 12,
+          "use": "Player-token labels (.pl text), 800, ink."
+        },
+        {
+          "size": 11,
+          "use": "Everything else: token tags, waypoints, targets, and the NET · OPPONENT / 3 m line / end line labels."
+        }
+      ],
+      "notes": "A separate coordinate space from the CSS ramp. Never use a --t-* token inside the court."
+    },
+    "fonts": [
+      {
+        "family": "Nunito",
+        "source": "self-hosted",
+        "files": [
+          "assets/fonts/nunito-latin.woff2",
+          "assets/fonts/nunito-latin-ext.woff2"
+        ],
+        "weightRange": "400 900",
+        "display": "swap",
+        "notes": "Variable woff2 split by unicode-range (latin / latin-ext). The latin file is preloaded in index.html. Fallback stack: ui-rounded, SF Pro Rounded, Segoe UI Variable Display, Segoe UI, system-ui, sans-serif."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px rgba(43,36,31,.05), 0 8px 20px -10px rgba(43,36,31,.18)",
+        "dark": "0 1px 2px rgba(0,0,0,.3), 0 8px 20px -10px rgba(0,0,0,.6)",
+        "purpose": "A tight contact shadow plus a wide, deeply inset ambient one. Applied by .card and nothing else; it is the system's only full lift."
+      },
+      {
+        "name": "hairline",
+        "value": "0 1px 2px rgba(43,36,31,.06)",
+        "dark": "0 1px 2px rgba(0,0,0,.3)",
+        "purpose": "The selected half of a segment control, and nothing else. Lifts a pale thumb off the tinted track."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": "180ms ease",
+        "purpose": "Colour and background state changes on every control, tab, chip, step, map tile and dot."
+      },
+      {
+        "name": "press",
+        "value": "120ms cubic-bezier(.22,1,.36,1)",
+        "purpose": "Press scale on pressables: 0.96 buttons and position chips, 0.97 tabs, 0.95 pills, 0.94 rotation keys."
+      },
+      {
+        "name": "tick",
+        "value": "200ms cubic-bezier(.22,1,.36,1)",
+        "purpose": "The checkbox tick scaling in from 0."
+      },
+      {
+        "name": "court-travel",
+        "value": "700ms cubic-bezier(.33,1,.45,1)",
+        "purpose": "Player tokens moving across the court and the movement line drawing itself in."
+      },
+      {
+        "name": "zone-box",
+        "value": "450ms ease",
+        "purpose": "The dashed rotation-zone box sliding between zones."
+      },
+      {
+        "name": "box-geometry",
+        "value": "200ms ease",
+        "purpose": "The legal box resizing as neighbours change."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Under prefers-reduced-motion: reduce every animation and transition collapses, and the line-draw resolves to its finished state."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "row",
+        "value": "480px",
+        "purpose": "Section headers align on a baseline; rotation row and scenario segment sit side by side at 1.45fr / 1fr."
+      },
+      {
+        "name": "roster",
+        "value": "560px",
+        "purpose": "The position roster goes from 3 columns to all 6 across."
+      },
+      {
+        "name": "desk",
+        "value": "900px",
+        "purpose": "Content splits 1.12fr / 1fr with the right column sticky at top: 76px; the tab bar moves from the bottom to a sticky top bar with row-form tabs. Label size does not change."
+      }
+    ],
+    "focus": {
+      "selector": ":focus-visible",
+      "value": "3px solid var(--action-text); outline-offset: 2px; border-radius: 7px",
+      "notes": "One global treatment. The ring uses the text value, not the fill, so it clears contrast against paper; 7px keeps it on the documented radius scale."
+    },
+    "icons": {
+      "system": "A single inline SVG sprite at the top of index.html.",
+      "symbols": [
+        "i-rules",
+        "i-court",
+        "i-play",
+        "i-stop",
+        "i-prev",
+        "i-next",
+        "i-rotate",
+        "i-switch"
+      ],
+      "viewBox": "0 0 24 24",
+      "stroke": "currentColor at 2px, round caps and joins, fill none",
+      "renderedSize": "20px via .i; 23px inside a tab; 16px as a step chevron",
+      "notes": "Solid icons opt in with a .fill modifier that swaps to fill: currentColor. The play/stop pair swaps by CSS on a .playing class. No icon font, no glyph characters standing in for icons."
+    },
+    "courtGeometry": {
+      "unit": "40 units per metre",
+      "axes": "x 0 (left sideline) to 9 (right sideline); y 0 (net) to 9 (end line)",
+      "maxWidth": "520px",
+      "notes": "One drawing routine (core.js drawCourt) serves both tabs. The surround rounds at 16 units; zone numerals sit in each zone's bottom-left corner and are drawn under the court lines."
+    },
+    "borderWeights": [
+      {
+        "value": "1px",
+        "use": "Card edges and table rules."
+      },
+      {
+        "value": "1.5px",
+        "use": "Objects that must read as bounded at small size: the step numeral disc, the map tile, the front-row pill, the resting player token."
+      },
+      {
+        "value": "2px",
+        "use": "The unchecked checkbox edge, the libero / me / bad token strokes, the waypoint and target rings."
+      }
+    ],
+    "dashPatterns": [
+      {
+        "pattern": "9 5",
+        "meaning": "Your rotation zone (.myzone), action-text stroke over a 10% action fill."
+      },
+      {
+        "pattern": "8 5",
+        "meaning": "Legal standing box."
+      },
+      {
+        "pattern": "3 4",
+        "meaning": "Violated box, and the drag-target ring."
+      },
+      {
+        "pattern": "5 4",
+        "meaning": "A neighbour's ghost box."
+      },
+      {
+        "pattern": "4 7",
+        "meaning": "A movement still to come."
+      },
+      {
+        "pattern": "4 3",
+        "meaning": "The libero's token stroke."
+      },
+      {
+        "pattern": "3 5",
+        "meaning": "A ghost path."
+      }
+    ],
+    "courtLayers": {
+      "order": [
+        "surround (.free)",
+        "opponent half (.oppside)",
+        "inner court (.inner)",
+        "BACK layer - highlights: .myzone, .legalbox",
+        "zone numerals (.ztxt)",
+        "court lines (.cl), net (.netline), court labels (.ctxt)",
+        "FRONT layer - tokens, paths, waypoints, targets"
+      ],
+      "fills": [
+        {
+          "selector": ".legalbox",
+          "fillOpacity": ".82",
+          "note": "Tutorial strength. The lesson is the box, so it reads at near-full strength."
+        },
+        {
+          "selector": ".legalbox.bad",
+          "fillOpacity": ".82",
+          "note": "Violated box, same strength, pink field with a 3 4 dash."
+        },
+        {
+          "selector": "#court .legalbox",
+          "fillOpacity": ".62",
+          "note": "Tracker override: the box sits behind the players and reads quieter."
+        },
+        {
+          "selector": ".legalbox.ghost",
+          "fillOpacity": ".06",
+          "note": "A neighbour's box in the tutorial, 1.5-unit 5 4 stroke."
+        },
+        {
+          "selector": "#court .legalbox.ghost",
+          "fillOpacity": "0",
+          "note": "Tracker: a neighbour's box goes to stroke only."
+        },
+        {
+          "selector": ".myzone",
+          "fillOpacity": ".1",
+          "note": "Your rotation zone is a dashed box, not a tint."
+        }
+      ],
+      "notes": "The near-opaque 82% / 62% fills are licensed by the drawing order alone: highlights go into the back layer, beneath the court lines and the zone numerals in both builders, so lines and figures read straight through while the field lifts off the tan instead of tinting it. A highlight drawn into the front layer may not use these opacities.",
+      "marksDrawn": "The tracker draws the selected player's own box plus only the zones in core.js NEIGHBOURS[z] that constrain them - three for a middle-row player, two for a corner. All six boxes appear only under the tutorial's explicit 'Every box at once' toggle."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The forward action: Next in the tutorial, Play under the court.",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><span>Next</span><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9.4 5.8 15 12l-5.6 6.2\"/></svg></button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 15px;border:0;border-radius:var(--r-ctrl,12px);background:var(--surface,#F7EBDD);color:var(--ink,#2B241F);font-family:var(--f,\"Nunito\",ui-rounded,system-ui,sans-serif);font-weight:700;font-size:var(--t-3,15px);cursor:pointer;transition:background-color .18s ease,transform .12s cubic-bezier(.22,1,.36,1),opacity .18s}.ds-btn-primary{background:var(--action,#FF6A3D);color:var(--action-ink,#3D1C0C)}.ds-btn-primary:hover{background:color-mix(in srgb,var(--action,#FF6A3D) 88%,var(--ink,#2B241F))}.ds-btn:active{transform:scale(.96)}.ds-btn:focus-visible{outline:3px solid var(--action-text,#9E4A10);outline-offset:2px;border-radius:7px}.ds-i{width:20px;height:20px;flex:none;display:block;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}"
+    },
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Every non-forward action: Back, and the icon-only step controls.",
+      "html": "<div style=\"display:flex;gap:8px;align-items:center\"><button class=\"ds-btn2\"><svg class=\"ds-i2\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14.6 5.8 9 12l5.6 6.2\"/></svg><span>Back</span></button><button class=\"ds-btn2 ds-btn2-icon\" aria-label=\"Next step\"><svg class=\"ds-i2\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9.4 5.8 15 12l-5.6 6.2\"/></svg></button></div>",
+      "css": ".ds-btn2{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 15px;border:0;border-radius:var(--r-ctrl,12px);background:var(--surface,#F7EBDD);color:var(--ink,#2B241F);font-family:var(--f,\"Nunito\",ui-rounded,system-ui,sans-serif);font-weight:700;font-size:var(--t-3,15px);cursor:pointer;transition:background-color .18s ease,transform .12s cubic-bezier(.22,1,.36,1),opacity .18s}.ds-btn2:hover{background:var(--surface-2,#F1E2CF)}.ds-btn2:active{transform:scale(.96)}.ds-btn2:disabled{opacity:.36;cursor:default;transform:none}.ds-btn2-icon{padding:0;width:42px}.ds-btn2:focus-visible{outline:3px solid var(--action-text,#9E4A10);outline-offset:2px;border-radius:7px}.ds-i2{width:20px;height:20px;flex:none;display:block;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}"
+    },
+    {
+      "name": "Position Chip Roster",
+      "kind": "chip",
+      "refersTo": "position-chip",
+      "description": "The app's primary control: six position tiles, each carrying its own role line. The selected one is the subject the whole app answers to.",
+      "html": "<div class=\"ds-players\"><button class=\"ds-pchip\" aria-pressed=\"false\"><b>Setter</b><small>S</small></button><button class=\"ds-pchip\" aria-pressed=\"false\"><b>Outside 1</b><small>OH</small></button><button class=\"ds-pchip\" aria-pressed=\"true\"><b>Middle 1</b><small>MB</small></button><button class=\"ds-pchip\" aria-pressed=\"false\"><b>Opposite</b><small>OPP</small></button><button class=\"ds-pchip\" aria-pressed=\"false\"><b>Outside 2</b><small>OH</small></button><button class=\"ds-pchip\" aria-pressed=\"false\"><b>Middle 2</b><small>MB</small></button></div>",
+      "css": ".ds-players{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;font-family:var(--f,\"Nunito\",ui-rounded,system-ui,sans-serif)}@media (min-width:560px){.ds-players{grid-template-columns:repeat(6,minmax(0,1fr))}}.ds-pchip{border:0;cursor:pointer;background:var(--surface,#F7EBDD);color:var(--ink,#2B241F);border-radius:var(--r-chip,13px);padding:9px 5px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;font:inherit;transition:background-color .18s ease,color .18s ease,transform .12s cubic-bezier(.22,1,.36,1)}.ds-pchip b{font-size:var(--t-3,15px);font-weight:800;line-height:1.2;letter-spacing:-.01em}.ds-pchip small{font-size:var(--t-1,11px);font-weight:600;color:var(--ink-2,#6F625A);line-height:1.25;text-align:center}.ds-pchip:hover{background:var(--surface-2,#F1E2CF)}.ds-pchip:active{transform:scale(.96)}.ds-pchip[aria-pressed=\"true\"]{background:var(--action,#FF6A3D);color:var(--action-ink,#3D1C0C)}.ds-pchip[aria-pressed=\"true\"] small{color:var(--action-ink,#3D1C0C);opacity:.85}.ds-pchip:focus-visible{outline:3px solid var(--action-text,#9E4A10);outline-offset:2px;border-radius:7px}"
+    },
+    {
+      "name": "Rotation Keys",
+      "kind": "chip",
+      "refersTo": "rotation-key",
+      "description": "Rotations 1-6 as six equal tabular keys; exactly one is live.",
+      "html": "<div class=\"ds-rots\"><button class=\"ds-r\" aria-pressed=\"true\">1</button><button class=\"ds-r\" aria-pressed=\"false\">2</button><button class=\"ds-r\" aria-pressed=\"false\">3</button><button class=\"ds-r\" aria-pressed=\"false\">4</button><button class=\"ds-r\" aria-pressed=\"false\">5</button><button class=\"ds-r\" aria-pressed=\"false\">6</button></div>",
+      "css": ".ds-rots{display:flex;gap:5px;font-family:var(--f,\"Nunito\",ui-rounded,system-ui,sans-serif)}.ds-r{flex:1;min-width:0;border:0;cursor:pointer;border-radius:var(--r-ctrl,12px);background:var(--surface,#F7EBDD);color:var(--ink,#2B241F);height:42px;font-family:inherit;font-weight:800;font-size:var(--t-4,18px);font-variant-numeric:tabular-nums;font-feature-settings:\"tnum\" 1;transition:background-color .18s ease,color .18s ease,transform .12s cubic-bezier(.22,1,.36,1)}.ds-r:hover{background:var(--surface-2,#F1E2CF)}.ds-r:active{transform:scale(.94)}.ds-r[aria-pressed=\"true\"]{background:var(--action,#FF6A3D);color:var(--action-ink,#3D1C0C)}.ds-r:focus-visible{outline:3px solid var(--action-text,#9E4A10);outline-offset:2px;border-radius:7px}"
+    },
+    {
+      "name": "Scenario Segment",
+      "kind": "nav",
+      "refersTo": "segment-option-selected",
+      "description": "A two-option switch on an inset tinted track. The selected half uses its own --seg-on fill, an action-text label and the system's hairline shadow — the only shadow outside a card.",
+      "html": "<div class=\"ds-seg\"><button aria-pressed=\"true\">We receive</button><button aria-pressed=\"false\">We serve</button></div>",
+      "css": ".ds-seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface,#F7EBDD);border-radius:var(--r-ctrl,12px);padding:3px;gap:3px;font-family:var(--f,\"Nunito\",ui-rounded,system-ui,sans-serif)}.ds-seg button{border:0;cursor:pointer;background:none;border-radius:9px;height:36px;font-family:inherit;font-weight:700;font-size:var(--t-2,13px);color:var(--ink-2,#6F625A);transition:background-color .18s ease,color .18s ease}.ds-seg button[aria-pressed=\"true\"]{background:var(--seg-on,#fff);color:var(--action-text,#9E4A10);box-shadow:var(--shadow-sm,0 1px 2px rgba(43,36,31,.06))}.ds-seg button:focus-visible{outline:3px solid var(--action-text,#9E4A10);outline-offset:2px;border-radius:7px}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The world's only container, and the only surface that carries the full card shadow. 18px radius, hairline border, 16px padding. Never nested.",
+      "html": "<section class=\"ds-card\"><div class=\"ds-sect-h\"><h2>Rotation 1</h2><span>Middle 1 &middot; zone 3</span></div><p class=\"ds-note\">Net is at the top. Rotation numbers follow the setter.</p></section>",
+      "css": ".ds-card{background:var(--card,#fff);border:1px solid var(--border,#E7DACB);border-radius:var(--r-card,18px);padding:16px;box-shadow:var(--shadow,0 1px 2px rgba(43,36,31,.05),0 8px 20px -10px rgba(43,36,31,.18));display:flex;flex-direction:column;gap:12px;min-width:0;font-family:var(--f,\"Nunito\",ui-rounded,system-ui,sans-serif);color:var(--ink,#2B241F)}.ds-sect-h{display:flex;flex-direction:column;gap:1px}@media (min-width:480px){.ds-sect-h{flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px}}.ds-sect-h h2{margin:0;font-size:var(--t-4,18px);font-weight:700;letter-spacing:-.014em}.ds-sect-h span{font-size:var(--t-2,13px);color:var(--ink-2,#6F625A);font-weight:600;font-variant-numeric:tabular-nums}.ds-note{margin:0;color:var(--ink-2,#6F625A);font-size:var(--t-2,13px);line-height:1.5;font-weight:500}"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "tab-selected",
+      "description": "Two tabs, fixed to the bottom in thumb reach on phones and sticky to the top above 900px. The active tab is the only orange thing on it, in the text value on a wash pad.",
+      "html": "<nav class=\"ds-tabbar\" role=\"tablist\" aria-label=\"Sections\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\"><svg class=\"ds-ti\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6.6v12.9\"/><path d=\"M12 6.6C12 5.5 10.2 4.6 8 4.6S4 5.5 4 6.6v10.8c0 1.1 1.8 2 4 2s4-.9 4-2\"/><path d=\"M12 6.6c0-1.1 1.8-2 4-2s4 .9 4 2v10.8c0 1.1-1.8 2-4 2s-4-.9-4-2\"/></svg><b>Rules explained</b></button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\"><svg class=\"ds-ti\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.6\" y=\"4.6\" width=\"16.8\" height=\"14.8\" rx=\"2\"/><path d=\"M3.6 10.2h16.8\"/><circle cx=\"8.4\" cy=\"15.2\" r=\"1.7\" fill=\"currentColor\" stroke=\"none\"/></svg><b>Rotation tracker</b></button></nav>",
+      "css": ".ds-tabbar{background:color-mix(in srgb,var(--card,#fff) 92%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-top:1px solid var(--border,#E7DACB);padding:7px 10px;display:flex;gap:6px;font-family:var(--f,\"Nunito\",ui-rounded,system-ui,sans-serif)}.ds-tab{flex:1;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px 6px;border-radius:var(--r-ctrl,12px);color:var(--ink-2,#6F625A);transition:color .18s ease,background-color .18s ease}.ds-tab b{font-size:var(--t-2,13px);font-weight:700;letter-spacing:-.005em}.ds-ti{width:23px;height:23px;flex:none;display:block;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ds-tab[aria-selected=\"true\"]{color:var(--action-text,#9E4A10);background:var(--action-soft,#FFE1C6)}.ds-tab:active{transform:scale(.97)}.ds-tab:focus-visible{outline:3px solid var(--action-text,#9E4A10);outline-offset:2px;border-radius:7px}@media (min-width:900px){.ds-tabbar{border-top:0;border-bottom:1px solid var(--border,#E7DACB);justify-content:center;gap:8px;padding:8px 14px}.ds-tab{flex:0 0 auto;flex-direction:row;gap:9px;padding:9px 18px}}"
+    },
+    {
+      "name": "Checkbox Toggle",
+      "kind": "input",
+      "refersTo": "checkbox",
+      "description": "The app's only form control: a 22px rounded square that fills orange and draws its tick in. The label promotes to full ink when checked.",
+      "html": "<div style=\"display:flex;gap:8px;flex-wrap:wrap\"><label class=\"ds-toggle\"><input type=\"checkbox\"> Everyone&rsquo;s moves</label><label class=\"ds-toggle\"><input type=\"checkbox\" checked> Show the overlap boxes</label></div>",
+      "css": ".ds-toggle{display:inline-flex;align-items:center;gap:8px;font-family:var(--f,\"Nunito\",ui-rounded,system-ui,sans-serif);font-size:var(--t-2,13px);font-weight:600;color:var(--ink-2,#6F625A);cursor:pointer;padding:6px 2px}.ds-toggle input{appearance:none;-webkit-appearance:none;margin:0;cursor:pointer;flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--border-strong,#D9C7B0);background:var(--card,#fff);display:grid;place-items:center;transition:background-color .18s ease,border-color .18s ease}.ds-toggle input:hover{border-color:var(--ink-3,#8A7A6D)}.ds-toggle input:checked{background:var(--action,#FF6A3D);border-color:var(--action,#FF6A3D)}.ds-toggle input::after{content:\"\";width:11px;height:6px;margin-top:-3px;border-left:2.5px solid var(--action-ink,#3D1C0C);border-bottom:2.5px solid var(--action-ink,#3D1C0C);transform:rotate(-45deg) scale(0);transform-origin:center;transition:transform .2s cubic-bezier(.22,1,.36,1)}.ds-toggle input:checked::after{transform:rotate(-45deg) scale(1)}.ds-toggle:has(input:checked){color:var(--ink,#2B241F)}.ds-toggle input:focus-visible{outline:3px solid var(--action-text,#9E4A10);outline-offset:2px}"
+    },
+    {
+      "name": "Steps List",
+      "kind": "custom",
+      "refersTo": "step",
+      "description": "What you do, in order. A three-column grid whose trailing chevron is present at rest, so the row reads pressable without hover. The current row washes orange, inverts its numeral and turns its chevron action-text.",
+      "html": "<ol class=\"ds-steps\"><li><button class=\"ds-step ds-past\"><span class=\"ds-n\">1</span><span><h3>Stand in your rotation zone</h3><p>Zone 3, middle front, until the serve is struck.</p></span><svg class=\"ds-chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9.4 5.8 15 12l-5.6 6.2\"/></svg></button></li><li><button class=\"ds-step\" aria-current=\"step\"><span class=\"ds-n\">2</span><span><h3>Take your serve-receive spot</h3><p>Step up to pass, staying legal against your neighbours.</p></span><svg class=\"ds-chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9.4 5.8 15 12l-5.6 6.2\"/></svg></button></li><li><button class=\"ds-step\"><span class=\"ds-n\">3</span><span><h3>Run to where you play</h3><p>Once the ball is live, the zone stops mattering.</p></span><svg class=\"ds-chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9.4 5.8 15 12l-5.6 6.2\"/></svg></button></li></ol>",
+      "css": ".ds-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-family:var(--f,\"Nunito\",ui-rounded,system-ui,sans-serif)}.ds-step{display:grid;grid-template-columns:28px minmax(0,1fr) 16px;gap:11px;align-items:start;border:0;cursor:pointer;background:var(--surface,#F7EBDD);color:var(--ink,#2B241F);border-radius:var(--r-ctrl,12px);padding:11px 13px;text-align:left;width:100%;font:inherit;transition:background-color .18s ease}.ds-step:hover{background:var(--surface-2,#F1E2CF)}.ds-n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:var(--t-2,13px);background:var(--card,#fff);color:var(--ink-2,#6F625A);font-variant-numeric:tabular-nums;border:1.5px solid var(--border,#E7DACB)}.ds-chev{width:16px;height:16px;margin-top:5px;color:var(--ink-3,#8A7A6D);stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ds-step h3{margin:0;font-size:var(--t-3,15px);font-weight:700;line-height:1.35;letter-spacing:-.01em}.ds-step p{margin:3px 0 0;font-size:var(--t-2,13px);line-height:1.45;color:var(--ink-2,#6F625A);font-weight:500}.ds-step[aria-current=\"step\"]{background:var(--action-soft,#FFE1C6)}.ds-step[aria-current=\"step\"] .ds-n{background:var(--action,#FF6A3D);color:var(--action-ink,#3D1C0C);border-color:var(--action,#FF6A3D)}.ds-step[aria-current=\"step\"] .ds-chev{color:var(--action-text,#9E4A10)}.ds-past .ds-n{background:var(--ink,#2B241F);color:var(--card,#fff);border-color:var(--ink,#2B241F)}.ds-past h3{color:var(--ink-2,#6F625A)}.ds-step:focus-visible{outline:3px solid var(--action-text,#9E4A10);outline-offset:2px;border-radius:7px}"
+    },
+    {
+      "name": "Rotation Map Tiles",
+      "kind": "custom",
+      "refersTo": "map-tile",
+      "description": "Six bordered tiles, each a mini court showing your zone in that rotation. Pressed, the tile changes its border as well as its wash — the border is the resting affordance.",
+      "html": "<div class=\"ds-map\"><button class=\"ds-mini\" aria-pressed=\"true\" aria-label=\"Rotation 1, zone 3\"><span>R1</span><svg viewBox=\"0 0 34 26\"><rect class=\"ds-mz\" x=\"1\" y=\"3\" width=\"10\" height=\"10\" rx=\"1.5\"/><rect class=\"ds-mz ds-on\" x=\"12\" y=\"3\" width=\"10\" height=\"10\" rx=\"1.5\"/><rect class=\"ds-mz\" x=\"23\" y=\"3\" width=\"10\" height=\"10\" rx=\"1.5\"/><rect class=\"ds-mz\" x=\"1\" y=\"14\" width=\"10\" height=\"10\" rx=\"1.5\"/><rect class=\"ds-mz\" x=\"12\" y=\"14\" width=\"10\" height=\"10\" rx=\"1.5\"/><rect class=\"ds-mz\" x=\"23\" y=\"14\" width=\"10\" height=\"10\" rx=\"1.5\"/><line class=\"ds-mnet\" x1=\"0\" y1=\"1\" x2=\"34\" y2=\"1\"/></svg></button><button class=\"ds-mini\" aria-pressed=\"false\" aria-label=\"Rotation 2, zone 2\"><span>R2</span><svg viewBox=\"0 0 34 26\"><rect class=\"ds-mz\" x=\"1\" y=\"3\" width=\"10\" height=\"10\" rx=\"1.5\"/><rect class=\"ds-mz\" x=\"12\" y=\"3\" width=\"10\" height=\"10\" rx=\"1.5\"/><rect class=\"ds-mz ds-on\" x=\"23\" y=\"3\" width=\"10\" height=\"10\" rx=\"1.5\"/><rect class=\"ds-mz\" x=\"1\" y=\"14\" width=\"10\" height=\"10\" rx=\"1.5\"/><rect class=\"ds-mz\" x=\"12\" y=\"14\" width=\"10\" height=\"10\" rx=\"1.5\"/><rect class=\"ds-mz\" x=\"23\" y=\"14\" width=\"10\" height=\"10\" rx=\"1.5\"/><line class=\"ds-mnet\" x1=\"0\" y1=\"1\" x2=\"34\" y2=\"1\"/></svg></button></div>",
+      "css": ".ds-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font-family:var(--f,\"Nunito\",ui-rounded,system-ui,sans-serif)}.ds-mini{border-radius:var(--r-ctrl,12px);background:var(--surface,#F7EBDD);border:1.5px solid var(--border,#E7DACB);cursor:pointer;padding:7px 5px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;transition:background-color .18s ease,border-color .18s ease}.ds-mini:hover{background:var(--surface-2,#F1E2CF)}.ds-mini span{font-size:var(--t-1,11px);font-weight:800;color:var(--ink-2,#6F625A);font-variant-numeric:tabular-nums}.ds-mini[aria-pressed=\"true\"]{background:var(--action-soft,#FFE1C6);border-color:var(--action,#FF6A3D)}.ds-mini[aria-pressed=\"true\"] span{color:var(--action-text,#9E4A10)}.ds-mini svg{width:100%;height:auto;display:block}.ds-mz{fill:var(--card,#fff);stroke:var(--border-strong,#D9C7B0)}.ds-mz.ds-on{fill:var(--action,#FF6A3D);stroke:var(--action,#FF6A3D)}.ds-mnet{stroke:var(--ink-3,#8A7A6D);stroke-width:2;stroke-linecap:round}.ds-mini:focus-visible{outline:3px solid var(--action-text,#9E4A10);outline-offset:2px;border-radius:7px}"
+    },
+    {
+      "name": "Verdict Badge and Tutorial Chips",
+      "kind": "chip",
+      "refersTo": "verdict-legal",
+      "description": "The only uppercase type in the app, plus the tutorial's pill filters including the fault variant. The fault wash is held visibly apart from the action wash.",
+      "html": "<div style=\"display:flex;flex-direction:column;gap:10px;align-items:flex-start\"><p style=\"margin:0;font-family:var(--f,'Nunito',ui-rounded,system-ui,sans-serif);font-size:var(--t-2,13px);color:var(--ink-2,#6F625A)\"><span class=\"ds-verdict\">Legal</span>Everyone is on the right side of their neighbours.</p><p style=\"margin:0;font-family:var(--f,'Nunito',ui-rounded,system-ui,sans-serif);font-size:var(--t-2,13px);color:var(--ink-2,#6F625A)\"><span class=\"ds-verdict ds-verdict-bad\">Fault</span>Zone 3 is left of zone 4 at contact.</p><div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Zone 3</button><button class=\"ds-chip\" aria-pressed=\"false\">Zone 4</button><button class=\"ds-chip ds-chip-bad\" aria-pressed=\"false\">Overlap</button></div></div>",
+      "css": ".ds-verdict{display:inline-flex;align-items:center;font-family:var(--f,\"Nunito\",ui-rounded,system-ui,sans-serif);font-size:var(--t-1,11px);font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:99px;margin-right:7px;color:var(--ok,#1F7A52);background:var(--ok-soft,#DCEFE4)}.ds-verdict-bad{color:var(--bad,#B01E3C);background:var(--bad-soft,#FAD2D8)}.ds-chips{display:flex;flex-wrap:wrap;gap:6px}.ds-chip{border:0;cursor:pointer;border-radius:99px;padding:8px 14px;min-width:58px;font-family:var(--f,\"Nunito\",ui-rounded,system-ui,sans-serif);font-size:var(--t-2,13px);font-weight:700;background:var(--surface,#F7EBDD);color:var(--ink,#2B241F);transition:background-color .18s ease,color .18s ease,transform .12s cubic-bezier(.22,1,.36,1)}.ds-chip:hover{background:var(--surface-2,#F1E2CF)}.ds-chip:active{transform:scale(.95)}.ds-chip[aria-pressed=\"true\"]{background:var(--action,#FF6A3D);color:var(--action-ink,#3D1C0C)}.ds-chip-bad{color:var(--bad,#B01E3C);background:var(--bad-soft,#FAD2D8)}.ds-chip-bad[aria-pressed=\"true\"]{background:var(--bad,#B01E3C);color:var(--bad-ink,#fff)}.ds-chip:focus-visible{outline:3px solid var(--action-text,#9E4A10);outline-offset:2px;border-radius:7px}"
+    },
+    {
+      "name": "Court with Legal Box and Rotation Zone",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "The signature component: tan court on warm surround, white lines, ink net, tabular zone numerals at 22 drawing units, the dashed rotation-zone box, the computed mint legal box at 82% in the back layer, and the player-token variants including the fault token on fault ink.",
+      "html": "<svg class=\"ds-court\" viewBox=\"-40 -52 440 474\" role=\"img\" aria-label=\"Court showing your rotation zone and the legal standing box\"><rect x=\"-40\" y=\"-52\" width=\"440\" height=\"474\" rx=\"16\" class=\"ds-free\"/><rect x=\"0\" y=\"-52\" width=\"360\" height=\"52\" class=\"ds-oppside\"/><rect x=\"0\" y=\"0\" width=\"360\" height=\"360\" class=\"ds-inner\"/><text x=\"12\" y=\"108.8\" class=\"ds-ztxt\">4</text><text x=\"132\" y=\"108.8\" class=\"ds-ztxt\">3</text><text x=\"252\" y=\"108.8\" class=\"ds-ztxt\">2</text><text x=\"12\" y=\"349.6\" class=\"ds-ztxt\">5</text><text x=\"132\" y=\"349.6\" class=\"ds-ztxt\">6</text><text x=\"252\" y=\"349.6\" class=\"ds-ztxt\">1</text><rect class=\"ds-myzone\" x=\"120\" y=\"0\" width=\"120\" height=\"120\"/><rect x=\"96\" y=\"24\" width=\"132\" height=\"96\" class=\"ds-legalbox\"/><rect x=\"0\" y=\"0\" width=\"360\" height=\"360\" class=\"ds-cl\" stroke-width=\"3\"/><line x1=\"0\" y1=\"120\" x2=\"360\" y2=\"120\" class=\"ds-cl\" stroke-width=\"2\"/><line x1=\"-40\" y1=\"0\" x2=\"400\" y2=\"0\" class=\"ds-netline\"/><text x=\"180\" y=\"-14\" text-anchor=\"middle\" class=\"ds-ctxt\" letter-spacing=\"2\">NET &middot; OPPONENT</text><g class=\"ds-pl ds-me\" transform=\"translate(180,64)\"><circle r=\"17\"/><text>MB1</text><text class=\"ds-tag\" y=\"-24\">you</text></g><g class=\"ds-pl ds-pass\" transform=\"translate(60,260)\"><circle r=\"17\"/><text>OH2</text></g><g class=\"ds-pl ds-dim\" transform=\"translate(300,260)\"><circle r=\"17\"/><text>S</text></g><g class=\"ds-pl ds-lib\" transform=\"translate(180,300)\"><circle r=\"17\"/><text>L</text></g><g class=\"ds-pl ds-bad\" transform=\"translate(300,64)\"><circle r=\"17\"/><text>OPP</text><text class=\"ds-tag\" y=\"-24\">fault</text></g></svg>",
+      "css": ".ds-court{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;overflow:visible}.ds-free{fill:var(--free,#F6E9D8)}.ds-inner{fill:var(--court,#E0C19B)}.ds-oppside{fill:var(--court,#E0C19B);opacity:.45}.ds-cl{stroke:var(--court-line,#fff);fill:none}.ds-netline{stroke:var(--net,#2B241F);stroke-width:5;stroke-linecap:round}.ds-ztxt{font-family:var(--f,\"Nunito\",ui-rounded,system-ui,sans-serif);font-weight:800;font-size:22px;fill:var(--court-num,#6E4F2E);font-variant-numeric:tabular-nums}.ds-ctxt{font-family:var(--f,\"Nunito\",ui-rounded,system-ui,sans-serif);font-size:11px;font-weight:700;fill:var(--ink-2,#6F625A)}.ds-myzone{fill:var(--action,#FF6A3D);fill-opacity:.1;stroke:var(--action-text,#9E4A10);stroke-width:2.5;stroke-dasharray:9 5;transition:x .45s ease,y .45s ease,height .45s ease,opacity .25s}.ds-legalbox{fill:var(--ok-field,#8FF0D4);fill-opacity:.82;stroke:var(--ok-edge,#0E6E46);stroke-width:2.5;stroke-dasharray:8 5;transition:x .2s ease,y .2s ease,width .2s ease,height .2s ease}.ds-pl{transition:transform .7s cubic-bezier(.33,1,.45,1)}.ds-pl circle{fill:var(--card,#fff);stroke:var(--border-strong,#D9C7B0);stroke-width:1.5;transition:fill .2s ease,stroke .2s ease}.ds-pl text{font-family:var(--f,\"Nunito\",ui-rounded,system-ui,sans-serif);font-weight:800;font-size:12px;fill:var(--ink,#2B241F);text-anchor:middle;dominant-baseline:central}.ds-pl .ds-tag{font-weight:700;font-size:11px;fill:var(--ink-2,#6F625A);dominant-baseline:auto}.ds-dim{opacity:.62}.ds-pass circle{fill:var(--ink,#2B241F);stroke:var(--ink,#2B241F)}.ds-pass text{fill:var(--card,#fff)}.ds-lib circle{fill:var(--card,#fff);stroke:var(--ink,#2B241F);stroke-width:2;stroke-dasharray:4 3}.ds-me circle{fill:var(--action,#FF6A3D);stroke:var(--action,#FF6A3D);stroke-width:2}.ds-me text{fill:var(--action-ink,#3D1C0C)}.ds-me .ds-tag{fill:var(--action-text,#9E4A10)}.ds-bad circle{fill:var(--bad,#B01E3C);stroke:var(--bad,#B01E3C);stroke-width:2}.ds-bad text{fill:var(--bad-ink,#fff)}.ds-bad .ds-tag{fill:var(--bad,#B01E3C)}@media (prefers-reduced-motion:reduce){.ds-pl,.ds-legalbox,.ds-myzone{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Cheat Sheet Table",
+      "kind": "custom",
+      "refersTo": "pill",
+      "description": "Hairline-ruled tabular table with the current row washed action-soft, and the three pill variants the build emits - plain, front-row and serving. The front-row pill is an outlined label, not a filled badge; only the serving pill is filled.",
+      "html": "<table class=\"ds-table\"><thead><tr><th>Rot</th><th>Zone</th><th>Their serve</th><th>Then play</th></tr></thead><tbody><tr class=\"ds-cur\"><td><b>1</b></td><td>3 <span class=\"ds-pill ds-pill-f\">front</span></td><td>Pass from zone 3</td><td>middle front</td></tr><tr><td><b>2</b></td><td>2 <span class=\"ds-pill ds-pill-f\">front</span></td><td><span class=\"ds-pill ds-pill-s\">Serve</span></td><td>right front</td></tr><tr><td><b>3</b></td><td>1 <span class=\"ds-pill\">back</span></td><td>Wait in zone 1</td><td>right back</td></tr></tbody></table>",
+      "css": ".ds-table{border-collapse:collapse;width:100%;font-family:var(--f,\"Nunito\",ui-rounded,system-ui,sans-serif);font-size:var(--t-2,13px);font-variant-numeric:tabular-nums;color:var(--ink,#2B241F)}.ds-table th{font-weight:700;font-size:var(--t-1,11px);color:var(--ink-2,#6F625A);text-align:left;padding:0 8px 8px;border-bottom:1px solid var(--border,#E7DACB);white-space:nowrap}.ds-table td{padding:9px 8px;border-bottom:1px solid var(--border,#E7DACB);vertical-align:top;font-weight:600}.ds-table tbody tr:last-child td{border-bottom:0}.ds-table tr.ds-cur td{background:var(--action-soft,#FFE1C6)}.ds-table tr.ds-cur td:first-child{border-radius:9px 0 0 9px}.ds-table tr.ds-cur td:last-child{border-radius:0 9px 9px 0}.ds-pill{display:inline-block;font-size:var(--t-1,11px);font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap;background:var(--surface-2,#F1E2CF);color:var(--ink-2,#6F625A)}.ds-pill-f{background:var(--surface-2,#F1E2CF);color:var(--ink,#2B241F);border:1.5px solid var(--border-strong,#D9C7B0)}.ds-pill-s{background:var(--action,#FF6A3D);color:var(--action-ink,#3D1C0C)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Coach's Warm Clipboard",
+    "overview": "This is a teaching surface, not a scoreboard. The whole app sits on warm tinted paper (#FFF4E6) and stacks white cards on it, each with a hairline border and a soft diffuse lift. It deliberately refuses the sports-app default - dark screen, neon accents, scoreboard voice - because its reader is a nervous beginner standing in a bright gym, not a fan watching a highlight reel.\n\nThe system's colour logic is one sentence: colour means you can touch it. One hue, action orange, appears anywhere in the chrome, and only on things that are pressable, selected or live. But that hue ships as three tokens, not one, because a 4.5:1 reading on warm paper, an orange fill, and the label that sits on that fill cannot be the same value: --action (#FF6A3D) is the fill, --action-ink (#3D1C0C) is the deep warm brown that reads on it at 5.39:1, and --action-text (#9E4A10) carries every orange word, stroke and focus ring on paper. Everything else is paper, white card and three warm inks. Because the accent is rationed, a beginner can scan a card and know instantly what answers to a finger.\n\nDensity is compact and thumb-first, built on one six-step type ramp - 11, 13, 15, 18, 21, 25px at roughly 1.18 between steps - with every size in the stylesheet reading from a token and no literal px sizes left in CSS. There are no colour literals left in CSS either: every hex and rgba in styles.css is inside the two :root token blocks, and every rule paints with var() or a color-mix() of two tokens. One rounded humanist family, self-hosted variable Nunito at weights 400-900, carries display, body and the numerals on the court; there is no second family and no icon font. Icons are drawn SVG from a single sprite at one stroke weight. Court state is the one place a second and third hue are allowed, because a mint legal field and a pink fault field have to lift off tan.",
+    "keyCharacteristics": [
+      "Warm paper ground, white cards, three warm inks, exactly one chrome accent hue",
+      "Orange is a semantic, not a decoration: pressable, selected or live",
+      "The accent splits by job: a fill, the ink that reads on that fill, and a contrast-cleared text token",
+      "Every colour in the stylesheet is a token - no hex, no rgba, no literal black outside the two :root blocks",
+      "Hairline border on every card, plus the system's one soft shadow; nothing inside a card lifts",
+      "One six-step type ramp (11/13/15/18/21/25px), every CSS size tokenised",
+      "One rounded humanist family (Nunito 400-900), self-hosted, tabular numerals on every figure",
+      "Drawn SVG icons from one sprite at 2px stroke; no icon font, no glyph icons",
+      "Pressable rows carry their affordance at rest, not on hover - the device is a phone",
+      "The overlap rule is drawn as near-opaque mint/pink fields under the court lines, never described in chrome colour",
+      "The action voice and the fault voice are held apart in hue: warm amber against cool crimson",
+      "Light and dark are a full token swap; both follow the device"
+    ],
+    "rules": [
+      {
+        "name": "The Split Orange Rule",
+        "section": "colors",
+        "body": "The accent is three tokens with one job each. --action is a fill and is never read as type. --action-ink is the only thing that sits on that fill. --action-text is for type, strokes and the focus ring on paper and never backs anything. The audit test: if a reader has to read it against paper, it is action-text; if it is a pressable surface, it is action and its label is action-ink. Never put the fill value on a word, and never put white on the fill - it measures 2.84:1."
+      },
+      {
+        "name": "The Touchable Orange Rule",
+        "section": "colors",
+        "body": "Orange in any of its values appears only on something that is pressable, selected or live. If an element cannot be touched and is not the current selection, it has no orange in it - not as a border, not as a label, not as a decorative mark. The audit test: point at any orange pixel and name the tap it belongs to."
+      },
+      {
+        "name": "The Warm-Against-Cool Rule",
+        "section": "colors",
+        "body": "The action voice and the fault voice are held apart in hue, not just in lightness. --action-text is a warm burnt amber (oklch hue 49) and --bad is a cool crimson (oklch hue 17) - roughly 36 degrees apart, one warm and one cool, so that in an app whose whole lesson is legal versus fault the two can never be read as the same red. The washes carry the same split: the current-state wash (--action-soft, #FFE1C6) is a warm butterscotch and the fault wash (--bad-soft, #FAD2D8) a cool rose. Any new tint or semantic hue is checked against both before it ships."
+      },
+      {
+        "name": "The Contrast-Floor Rule",
+        "section": "colors",
+        "body": "A label and the surface it sits on clear 4.5:1 at text size, and the primary control is checked first, not last. That rule is why the accent has a separate ink token at all: the pairing that failed was white on the primary button. A new filled control either reuses an existing fill/ink pair or ships its own measured ink token."
+      },
+      {
+        "name": "The Two-Field Rule",
+        "section": "colors",
+        "body": "Mint and pink belong to the court SVG and nothing else. The legal box and the fault box may carry them; chrome may not. Chrome's semantic voice is the verdict badge's green or crimson wash, at badge size only."
+      },
+      {
+        "name": "The One-Accent Rule",
+        "section": "colors",
+        "body": "There is no secondary brand hue. If a new surface needs another colour to make a distinction, the distinction is wrong - use the surface tints, the ink ramp or the hairline instead."
+      },
+      {
+        "name": "The Every-Colour-Is-A-Token Rule",
+        "section": "colors",
+        "body": "styles.css contains no colour literal outside the two :root blocks - no hex, no rgba(), not even a #000 inside a color-mix(). The primary button's hover mixes toward --ink, which is what makes it darken in light and lift in dark. The audit test: grep the stylesheet for # and for rgb; every hit is a token declaration."
+      },
+      {
+        "name": "The Six-Step Ramp Rule",
+        "section": "typography",
+        "body": "The ramp is six tokens and nothing else: 11, 13, 15, 18, 21, 25px, roughly 1.18 apart, declared as --t-1 through --t-6. Every font-size in the stylesheet references one of them; there is not a single literal px font-size left in CSS, and a new size means picking a step, never inventing one between two."
+      },
+      {
+        "name": "The Two Coordinate Spaces Rule",
+        "section": "typography",
+        "body": "Text drawn inside the court SVG is sized in drawing units, not CSS pixels, and has its own short scale: 22 for the zone numerals, 12 for a player token's label, 11 for everything else (tags, waypoints, targets, the NET / OPPONENT and line labels). Never reach for a --t-* token inside the court, and never add a fourth drawing-unit size."
+      },
+      {
+        "name": "The Tabular Figure Rule",
+        "section": "typography",
+        "body": "Every zone number, rotation number, step counter, table figure and court numeral is set with font-variant-numeric: tabular-nums and font-feature-settings: \"tnum\" 1. Figures that change in place must not shift the layout under a thumb."
+      },
+      {
+        "name": "The One Family Rule",
+        "section": "typography",
+        "body": "Nunito carries display, body, table, court numerals and SVG labels alike. Never introduce a second family, and never a monospace face for figures - tabular Nunito already solves it."
+      },
+      {
+        "name": "The Uppercase Reserve Rule",
+        "section": "typography",
+        "body": "text-transform: uppercase appears on exactly one selector, the verdict badge. The court's map-style NET / OPPONENT label is set in caps as copy with a 2-unit tracking attribute. No headline, card title or label is ever uppercased."
+      },
+      {
+        "name": "The Thumb-Bar Rule",
+        "section": "layout",
+        "body": "Navigation lives at the bottom within thumb reach on phones and moves to a sticky top bar above 900px, where bottom-anchored navigation would be wrong. The bar never duplicates itself across both ends."
+      },
+      {
+        "name": "The Never-Nested Card Rule",
+        "section": "layout",
+        "body": "Cards do not nest. A grouping inside a card is a surface-tinted block at the 12px control radius - a step row, a callout, a map tile - never a second bordered white card."
+      },
+      {
+        "name": "The Layered Court Rule",
+        "section": "layout",
+        "body": "Every court drawing is built in a fixed order: surround, opponent half, inner court, then a back layer for highlights, then the zone numerals, then the court lines, the net and its labels, then a front layer for tokens and paths. Highlights - the rotation zone, the legal box - go into the back layer, so the lines and numerals stay on top of them. That order is what lets a highlight be near-opaque without erasing the court it explains."
+      },
+      {
+        "name": "The Hairline-First Rule",
+        "section": "elevation",
+        "body": "Separation is a 1px border before it is ever a shadow, and each of the two shadows has exactly one owner: the full shadow is the card's, the hairline shadow is the selected segment half's. A new surface earns the card shadow only by being a card; anything inside a card separates by surface tint and hairline alone and gets no shadow at all."
+      },
+      {
+        "name": "The Three-Radii Rule",
+        "section": "shapes",
+        "body": "18px card, 13px chip, 12px control. Deviate only downward and only below 24px of element height - 9px and 7px are the whole set of exceptions - and never introduce a fourth mid-scale value. The focus ring sits on the scale at 7px rather than off it."
+      },
+      {
+        "name": "The Meaningful Dash Rule",
+        "section": "shapes",
+        "body": "A dashed stroke always encodes state. Never dash a line for texture, and never reuse an existing pattern for a different meaning."
+      },
+      {
+        "name": "The Resting Affordance Rule",
+        "section": "components",
+        "body": "A pressable row or tile shows that it is pressable without being hovered, because the primary device is a phone and there is no hover there. The step row carries a drawn chevron at rest; the map tile carries a 1.5px border that changes colour when pressed. Hover styling is an addition for pointer devices, never the only signal that a thing can be touched."
+      },
+      {
+        "name": "The Drawn-Icon Rule",
+        "section": "components",
+        "body": "Every icon comes from the document sprite as SVG on a 24x24 viewBox at 2px stroke. No icon font, no emoji, and no typographic glyph standing in for an icon. Punctuation used as punctuation - the middle dot in Middle 1 / zone 3 and in the court's NET / OPPONENT label - is text, not an icon, and is fine."
+      },
+      {
+        "name": "The Only-The-Marks-That-Carry-The-Rule Rule",
+        "section": "components",
+        "body": "A diagram draws the marks that constrain the answer and no more. The tracker's overlap view shows the selected player's box and only the neighbours that bound it - two or three, never six - because a mark that explains nothing still costs the reader a glance. Showing every mark at once is a deliberate, labelled mode (the tutorial's 'Every box at once'), not a default."
+      },
+      {
+        "name": "The 180/700 Rule",
+        "section": "components",
+        "body": "State changes take 180ms; anything travelling across the court takes 700ms on cubic-bezier(.33,1,.45,1). The three exceptions are already spent - 120ms press, 200ms tick and box geometry, 450ms zone box. A new transition picks an existing duration, not a seventh."
+      }
+    ],
+    "dos": [
+      "Do spend the accent by job: --action as a fill, --action-ink as the only thing that sits on that fill, --action-text for every orange word, stroke and the focus ring on paper.",
+      "Do keep orange of any value on something pressable, selected or live, and use the action wash (--action-soft) when a thing is current but not pressed.",
+      "Do measure a new filled control's label against its fill at text size, and ship a measured ink token rather than assuming white works.",
+      "Do keep the action voice warm and the fault voice cool, and check any new tint against both the current-state wash and the fault wash.",
+      "Do keep every colour in the stylesheet a token - reach for a color-mix() of two tokens, as the primary button's hover does, rather than a literal.",
+      "Do separate surfaces with the 1px hairline border first; give a card the border and the card shadow, and give everything inside a card no shadow at all.",
+      "Do build a control on the 12px control radius at a 42px minimum height, surface tint resting and surface-2 on hover.",
+      "Do pick every CSS font-size from --t-1 ... --t-6 (11 / 13 / 15 / 18 / 21 / 25px) and set body text at weight 500, not 400.",
+      "Do size text drawn inside the court in drawing units from its own three-value scale (22 / 12 / 11).",
+      "Do set every figure - zone, rotation, step, table, court numeral - with tabular numerals.",
+      "Do draw a court highlight into the back layer, under the lines and numerals, if it is to carry a near-opaque fill.",
+      "Do draw only the marks that carry the rule, and make 'show everything' an explicit, labelled mode.",
+      "Do give a pressable row its affordance at rest: a drawn chevron, or a border that changes on press.",
+      "Do add new icons to the document sprite on a 24x24 viewBox at 2px stroke with round caps and joins.",
+      "Do define any new colour in both the light :root and the prefers-color-scheme: dark block in the same commit.",
+      "Do honour prefers-reduced-motion for anything new that moves, and keep env(safe-area-inset-*) in the page's padding.",
+      "Do give any new dashed stroke a meaning, and reuse an existing pattern only for that same meaning."
+    ],
+    "donts": [
+      "Don't set a word, a stroke or a focus ring in --action; that value is a fill and does not clear 4.5:1 on warm paper.",
+      "Don't put white on --action - it measures 2.84:1. The fill's label is --action-ink, and a fault fill's label is --bad-ink.",
+      "Don't write a colour literal in CSS. No hex, no rgba(), no #000 inside a color-mix(); mix toward --ink instead.",
+      "Don't introduce a second accent hue. If a distinction needs more colour, use the surface tints, the ink ramp or the hairline.",
+      "Don't let the fault voice drift back toward the accent's hue; crimson and amber are held ~36 degrees apart on purpose.",
+      "Don't put mint (--ok-field) or pink (--bad-field) anywhere but the court SVG; chrome's semantic voice is the verdict badge's wash at badge size.",
+      "Don't put a near-opaque highlight in the court's front layer, over the lines and numerals; the 82% / 62% fills are licensed by the back layer alone.",
+      "Don't draw every available mark on a diagram by default - draw the ones that constrain the answer.",
+      "Don't nest a bordered white card inside another card - use a surface-tinted 12px block.",
+      "Don't put a shadow on anything that is not a card or the selected segment half, and don't add a hard offset shadow; both values in this system are soft.",
+      "Don't write a literal px font-size in CSS, and don't invent a step between two ramp tokens.",
+      "Don't add a fourth mid-scale radius. 18 card / 13 chip / 12 control, with 9px and 7px only below 24px of height, and 99px only for true pills.",
+      "Don't introduce a second font family, including a monospace face for numbers.",
+      "Don't uppercase anything except the verdict badge; the court's caps label is copy, not a text-transform.",
+      "Don't use a glyph character or icon font where an icon is meant; add a sprite symbol instead.",
+      "Don't rely on hover alone to show that something is pressable.",
+      "Don't build a seventh motion duration - 180ms state, 700ms court travel, with 120 / 200 / 450ms already allocated.",
+      "Don't anchor navigation to the bottom above 900px, or render both a bottom and a top bar at once."
+    ]
+  }
+}

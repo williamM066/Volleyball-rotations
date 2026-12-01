@@ -1,7 +1,9 @@
 // Offline support: serve from cache, refresh the cache in the background.
 // Bump VERSION whenever you change the site so phones pick up the new files.
-const VERSION = "rotations-v1";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
+const VERSION = "rotations-v3";
+const ASSETS = ["./", "./index.html", "./styles.css", "./core.js", "./tracker.js", "./learn.js",
+                "./assets/fonts/nunito-latin.woff2", "./assets/fonts/nunito-latin-ext.woff2",
+                "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
