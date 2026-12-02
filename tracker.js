@@ -41,41 +41,42 @@ function playJob(p, r) {
 /* The three moments of the rally, for one player in one rotation. */
 function stepsFor(p, r, sc) {
   const z = zoneOf(p, r), pz = playZone(p, r), f = isFront(z);
-  const zoneStep = { pos: LINEUP[z], title: `Rotation spot: zone ${z} (${ZONE_NAME[z]})`,
-    text: `${f ? "Front row" : "Back row"}. This is the zone you count from for overlap — the highlighted area on the court.` };
-  const moveWord = z === pz ? "stay in" : "move to";
+  const zoneStep = { pos: LINEUP[z], title: "Base rotation",
+    text: `Zone ${z}, ${ZONE_NAME[z]}. ${f ? "Front row" : "Back row"}. This is the zone you count from for overlap — the highlighted area on the court.` };
+  const moveWord = z === pz ? "Stay in" : "Move to";
   if (sc === "receive") {
     const job = receiveJob(p, r);
     return [
       zoneStep,
-      { pos: RECEIVE[r][p.id], title: `Their serve: ${job.short.toLowerCase()}`, text: job.long, tag: PASSERS[r].includes(p.id) ? "pass" : "" },
-      { pos: BASE[pz], title: `Ball is passed → ${moveWord} ${ZONE_NAME[pz]}`, text: playJob(p, r) },
+      { pos: RECEIVE[r][p.id], title: "Getting ready for the serve", text: job.long, tag: PASSERS[r].includes(p.id) ? "pass" : "" },
+      { pos: BASE[pz], title: "After the serve", text: `${moveWord} ${ZONE_NAME[pz]}. ${playJob(p, r)}` },
     ];
   }
   const serving = z === 1;
   return [
     zoneStep,
-    serving ? { pos: SERVE_SPOT, title: "You serve", text: "Go behind the end line. After the serve, step straight into the court.", tag: "serve" }
-            : { pos: LINEUP[z], title: `Our serve: wait in zone ${z}`,
-                text: f ? "Front row: stand close to the net, hands up, ready to switch." : "Back row: stay in your zone until the server contacts the ball." },
-    { pos: BASE[pz], title: `Ball is served → ${moveWord} ${ZONE_NAME[pz]}`, text: playJob(p, r) },
+    serving ? { pos: SERVE_SPOT, title: "Getting ready for the serve", text: "You serve. Go behind the end line, then step straight into the court once you have hit it.", tag: "serve" }
+            : { pos: LINEUP[z], title: "Getting ready for the serve",
+                text: `Wait in zone ${z}. ` + (f ? "Front row: stand close to the net, hands up, ready to switch." : "Back row: stay in your zone until the server contacts the ball.") },
+    { pos: BASE[pz], title: "After the serve", text: `${moveWord} ${ZONE_NAME[pz]}. ${playJob(p, r)}` },
   ];
 }
 
 /* ---------- state ---------- */
-const state = { pid: "MB1", r: 1, sc: "receive", step: 0, all: false, boxes: false };
+const state = { pid: "MB1", r: 1, sc: "receive", step: 0, all: false, boxes: false, auto: false };
 try {
   const s = JSON.parse(localStorage.getItem("rot51-site") || "null");
   if (s && PLAYERS.some(p => p.id === s.pid))
-    Object.assign(state, { pid: s.pid, r: s.r || 1, sc: s.sc === "serve" ? "serve" : "receive", all: !!s.all, boxes: !!s.boxes });
+    Object.assign(state, { pid: s.pid, r: s.r || 1, sc: s.sc === "serve" ? "serve" : "receive", all: !!s.all, boxes: !!s.boxes, auto: !!s.auto });
 } catch (e) {}
-function save() { try { localStorage.setItem("rot51-site", JSON.stringify({ pid: state.pid, r: state.r, sc: state.sc, all: state.all, boxes: state.boxes })); } catch (e) {} }
+function save() { try { localStorage.setItem("rot51-site", JSON.stringify({ pid: state.pid, r: state.r, sc: state.sc, all: state.all, boxes: state.boxes, auto: state.auto })); } catch (e) {} }
 
 /* ---------- static UI ---------- */
-$("players").innerHTML = PLAYERS.map(p => `<button class="pchip" id="pc-${p.id}" data-p="${p.id}"><b>${p.id}</b><small>${p.name}</small></button>`).join("");
+$("players").innerHTML = PLAYERS.map(p => `<button class="pchip ${V.roleClass(p)}" id="pc-${p.id}" data-p="${p.id}"><b>${p.id}</b><small>${p.name}</small></button>`).join("");
 $("rots").innerHTML = [1,2,3,4,5,6].map(r => `<button class="r" id="r-${r}" data-r="${r}" aria-label="Rotation ${r}">${r}</button>`).join("");
 $("allmoves").checked = state.all;
 $("showboxes").checked = state.boxes;
+$("autoplay").checked = state.auto;
 
 const svg = $("court");
 V.arrowDefs(svg, "ah", "ah-action");
@@ -100,7 +101,7 @@ const ghosts = V.el("g", {}, svg);
 const paths  = V.el("g", {}, svg);
 const wps    = V.el("g", {}, svg);
 const tokens = {};
-PLAYERS.forEach(p => { tokens[p.id] = V.token(svg, p.id, ""); });
+PLAYERS.forEach(p => { tokens[p.id] = V.token(svg, p.id, "", p.role); });
 
 // Trim a line between two points so the arrowhead doesn't hide under a token.
 function seg(a, b, trimA, trimB) {
@@ -121,6 +122,7 @@ function render(animateStep) {
   $("sc-serve").setAttribute("aria-pressed", sc === "serve");
   $("allmoves").checked = state.all;
   $("showboxes").checked = state.boxes;
+  $("autoplay").checked = state.auto;
 
   const sz = zoneOf(PLAYERS[0], r), z = zoneOf(P, r);
   $("who").textContent = `${P.name} · zone ${z}`;
@@ -230,10 +232,10 @@ function play() {
   state.step = 0; render(false);
   $("play").classList.add("playing"); $("play-label").textContent = "Stop";
   const last = stepsFor(PLAYERS.find(p => p.id === state.pid), state.r, state.sc).length - 1;
-  const tick = () => { if (state.step >= last) { stop(); return; } state.step++; render(true); timer = setTimeout(tick, 1500); };
+  const tick = () => { state.step++; render(true); if (state.step >= last) { stop(); return; } timer = setTimeout(tick, 1500); };
   timer = setTimeout(tick, 900);
 }
-function changed() { stop(); state.step = 0; render(false); if (!reduced) play(); }
+function changed() { stop(); state.step = 0; render(false); if (state.auto && !reduced) play(); }
 
 $("view-tracker").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -247,6 +249,7 @@ $("view-tracker").addEventListener("click", e => {
 });
 $("allmoves").addEventListener("change", e => { state.all = e.target.checked; render(false); });
 $("showboxes").addEventListener("change", e => { state.boxes = e.target.checked; render(false); });
+$("autoplay").addEventListener("change", e => { state.auto = e.target.checked; save(); });
 
 document.addEventListener("keydown", e => {
   if (!$("view-tracker").classList.contains("on")) return;
@@ -270,5 +273,6 @@ svg.addEventListener("touchend", e => {
 }, { passive: true });
 
 render(false);
-window.VBTRACKER = { start() { if (!reduced) play(); }, stop };
+// Deliberately silent on load and on returning to this tab: playback is opt-in.
+window.VBTRACKER = { start() {}, stop };
 })();

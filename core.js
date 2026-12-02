@@ -28,6 +28,11 @@ const ROLES = {
 /* ---------- the court ---------- */
 // x: 0 = left sideline → 9 = right sideline.  y: 0 = net → 9 = end line.
 // Seen from behind your own end line, so zone 4 is top-left and zone 1 is bottom-right.
+// Each playing role owns a colour. Two middles are both red, two outsides both
+// green: they are the same job, and that is the point.
+const ROLE_CLASS = { S:"role-s", OH:"role-oh", MB:"role-mb", OPP:"role-opp" };
+const roleClass = r => ROLE_CLASS[(r && r.role) || r] || "";
+
 const ZONE_NAME  = { 1:"right back", 2:"right front", 3:"middle front", 4:"left front", 5:"left back", 6:"middle back" };
 const ZONE_RECT  = { 4:[0,0], 3:[3,0], 2:[6,0], 5:[0,3], 6:[3,3], 1:[6,3] }; // top-left corner, 3 wide, 3 (front) or 6 (back) tall
 // Where each zone prints its number: bottom-left of the zone, inset off the line.
@@ -151,8 +156,10 @@ function drawCourt(svg, opt) {
 }
 
 // A player disc. Returns handles so callers can move and relabel it cheaply.
-function token(parent, label, cls) {
-  const g = el("g", { class: "pl " + (cls || "") }, parent);
+function token(parent, label, cls, role) {
+  const base = roleClass(role);
+  const classes = c => ("pl " + base + " " + (c || "")).replace(/\s+/g, " ").trim();
+  const g = el("g", { class: classes(cls) }, parent);
   el("circle", { r: 17 }, g);
   const t = txt("text", {}, label, g);
   const tag = el("text", { class:"tag", y:-24, "text-anchor":"middle" }, g);
@@ -160,7 +167,7 @@ function token(parent, label, cls) {
     g, tag,
     label: t,
     move(x, y) { g.style.transform = `translate(${x * M}px,${y * M}px)`; },
-    set(cls2) { g.setAttribute("class", "pl " + (cls2 || "")); },
+    set(cls2) { g.setAttribute("class", classes(cls2)); },
   };
 }
 
@@ -174,7 +181,7 @@ function toCourt(svg, ev) {
   return [q.x / M, q.y / M];
 }
 
-return { M, NS, PLAYERS, ROLES, ZONE_NAME, ZONE_RECT, ZONE_LABEL, LINEUP, BASE, SERVE_SPOT, RECEIVE, PASSERS,
+return { M, NS, PLAYERS, ROLES, ROLE_CLASS, roleClass, ZONE_NAME, ZONE_RECT, ZONE_LABEL, LINEUP, BASE, SERVE_SPOT, RECEIVE, PASSERS,
          zoneOf, isFront, nextZone, playZone, NEIGHBOURS, EDGE, legalBox, faultsFor, anyFault,
          el, txt, clear, arrowDefs, drawCourt, token, toCourt };
 })();

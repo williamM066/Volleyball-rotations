@@ -21,6 +21,7 @@
   --ok:#1F7A52; --ok-soft:#DCEFE4; --ok-field:#8FF0D4; --ok-edge:#0E6E46;
   --bad:#B01E3C; --bad-ink:#FFFFFF; --bad-soft:#FAD2D8; --bad-field:#FF8FA8; --bad-edge:#8E1B32;
   --free:#F6E9D8; --court:#E0C19B; --court-line:#FFFFFF; --court-num:#6E4F2E; --net:#2B241F;
+  --role-s:#1757B8; --role-mb:#B82822; --role-oh:#15703C; --role-opp:#7A3BB8; --role-ink:#FFFFFF;
   --shadow:0 1px 2px rgba(43,36,31,.05), 0 8px 20px -10px rgba(43,36,31,.18);
   --shadow-sm:0 1px 2px rgba(43,36,31,.06);
   --r-card:18px; --r-ctrl:12px; --r-chip:13px;
@@ -38,6 +39,7 @@
   --ok:#5CC894; --ok-soft:#1E3B2E; --ok-field:#7BE8C4; --ok-edge:#0F2E22;
   --bad:#FF7D9A; --bad-ink:#2A0E15; --bad-soft:#4A1C28; --bad-field:#FF8FA8; --bad-edge:#3A0C18;
   --free:#241D18; --court:#4A3A2B; --court-line:#F0E2D0; --court-num:#C2A17A; --net:#F6ECE2;
+  --role-s:#7FB2F7; --role-mb:#F4786F; --role-oh:#5ECB8E; --role-opp:#BF93F2; --role-ink:#1A120E;
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 20px -10px rgba(0,0,0,.6);
   --shadow-sm:0 1px 2px rgba(0,0,0,.3);
   color-scheme:dark;
@@ -165,8 +167,17 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .pchip b{font-size:var(--t-3);font-weight:800;line-height:1.2;letter-spacing:-.01em}
 .pchip small{font-size:var(--t-1);font-weight:600;color:var(--ink-2);line-height:1.25;
   text-align:center}
-.pchip[aria-pressed="true"]{background:var(--action);color:var(--action-ink)}
-.pchip[aria-pressed="true"] small{color:var(--action-ink);opacity:.85}
+.pchip.role-s b{color:var(--role-s)}
+.pchip.role-mb b{color:var(--role-mb)}
+.pchip.role-oh b{color:var(--role-oh)}
+.pchip.role-opp b{color:var(--role-opp)}
+.pchip[aria-pressed="true"].role-s{background:var(--role-s)}
+.pchip[aria-pressed="true"].role-mb{background:var(--role-mb)}
+.pchip[aria-pressed="true"].role-oh{background:var(--role-oh)}
+.pchip[aria-pressed="true"].role-opp{background:var(--role-opp)}
+.pchip[aria-pressed="true"],
+.pchip[aria-pressed="true"] b{color:var(--role-ink)}
+.pchip[aria-pressed="true"] small{color:var(--role-ink);opacity:.85}
 
 .row2{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 @media (min-width:480px){.row2{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
@@ -207,17 +218,28 @@ svg.court.draggable .pl{transition:none}
   transition:fill .2s ease,stroke .2s ease}
 .pl text{font-family:var(--f);font-weight:800;font-size:12px;fill:var(--ink);
   text-anchor:middle;dominant-baseline:central}
-.pl.dim{opacity:.62}
-.pl.pass circle{fill:var(--ink);stroke:var(--ink)}
-.pl.pass text{fill:var(--card)}
+.pl.dim{opacity:.85}
+
+/* Colour says which job you play; rings say what you are doing about it.
+   Two middles are both red and two outsides both green, because they are
+   the same job. The libero keeps its dashed outline instead of a colour. */
+.pl.role-s   circle{fill:var(--role-s);  stroke:var(--role-s)}
+.pl.role-mb  circle{fill:var(--role-mb); stroke:var(--role-mb)}
+.pl.role-oh  circle{fill:var(--role-oh); stroke:var(--role-oh)}
+.pl.role-opp circle{fill:var(--role-opp);stroke:var(--role-opp)}
+.pl.role-s text,.pl.role-mb text,.pl.role-oh text,.pl.role-opp text{fill:var(--role-ink)}
+
+.pl.pass circle{stroke:var(--card);stroke-width:4}
 .pl.lib circle{fill:var(--card);stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3}
-.pl.me circle{fill:var(--action);stroke:var(--action);stroke-width:2}
-.pl.me text{fill:var(--action-ink)}
-.pl.bad circle{fill:var(--bad);stroke:var(--bad);stroke-width:2}
+.pl.me circle{stroke:var(--ink);stroke-width:4}
+/* A fault outranks identity: you have to see it before you see the role. The
+   dashed ring is what separates a faulting player from a healthy middle, whose
+   red is close to the fault colour by the time dark mode lightens both. */
+.pl.bad circle{fill:var(--bad);stroke:var(--ink);stroke-width:4;stroke-dasharray:6 4}
 .pl.bad text{fill:var(--bad-ink)}
 .pl .tag{font-family:var(--f);font-weight:700;font-size:11px;fill:var(--ink-2);
   dominant-baseline:auto;text-anchor:middle}
-.pl.me .tag{fill:var(--action-text)}
+.pl.me .tag{fill:var(--ink)}
 .pl.bad .tag{fill:var(--bad)}
 
 .seg-line{fill:none;stroke-linecap:round}

@@ -301,6 +301,34 @@ semantic green/crimson pair that exists to draw the overlap rule on court.
 - **Ink** (`{colors.ink}`), **Warm Secondary Ink** (`{colors.ink-2}`), **Muted Ink** (`{colors.ink-3}`): Headings and primary copy; captions, notes, role lines, inactive tab and segment labels, and the court's own `3 m line` / `end line` / `NET · OPPONENT` labels; and — for ink-3 only — the resting step chevron, ghost paths, ghost arrowheads and the mini-map net line. Ink is also the darkening agent in the primary button's hover mix, which is why that hover lifts in dark instead of going muddier.
 - **Court Surround** (`{colors.free}`), **Court Tan** (`{colors.court}`), **Court Line** (`{colors.court-line}`), **Court Numeral** (`{colors.court-num}`), **Net** (`{colors.net}`): The court drawing's own five-token set. The court numeral is a deep saddle brown that reads against tan at numeral weight; the opponent's half reuses Court Tan at 45% opacity.
 
+### Position colours
+
+Each playing role owns a colour. This is a data-series job, not an accent job:
+it says *which position a player plays*, and it is the one colour family that is
+not about affordance. Both middles are red and both outsides green, because they
+are the same role.
+
+| Token | Light | Dark | Role |
+| --- | --- | --- | --- |
+| `--role-s` | `#1757B8` | `#7FB2F7` | Setter |
+| `--role-mb` | `#B82822` | `#F4786F` | Middle blocker |
+| `--role-oh` | `#15703C` | `#5ECB8E` | Outside hitter |
+| `--role-opp` | `#7A3BB8` | `#BF93F2` | Opposite |
+| `--role-ink` | `#FFFFFF` | `#1A120E` | Type on any role fill |
+
+Light values clear 4.5:1 twice over: as type on the chip surface, and as a fill
+under `--role-ink`.
+
+**The Colour-Is-Identity, Ring-Is-State Rule.** A player's fill says who they
+are and never changes with what they are doing. State rides as a ring instead:
+a solid `--ink` ring for the player you are following, a light `--card` ring for
+whoever is passing this ball, a dashed `--ink` ring for a player out of
+rotation, and a dashed outline with no fill for the libero. The one exception is
+a fault, which also takes the `--bad` fill, because being illegal has to be
+visible before the role is — the dashed ring is what keeps it apart from a
+healthy middle, whose red sits close to the fault colour once dark mode lightens
+both.
+
 ### Dark scheme
 
 Dark is a full token swap under `prefers-color-scheme: dark`, not a filter. The

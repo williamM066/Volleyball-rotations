@@ -32,7 +32,7 @@ const CHAPTERS = [
     const toks = {};
     for (const z of [1,2,3,4,5,6]) {
       const id = R1[z];
-      const t = V.token(g, id, "");
+      const t = V.token(g, id, "", ROLE_OF[id]);
       t.move(V.LINEUP[z][0], V.LINEUP[z][1]);
       toks[id] = t;
     }
@@ -103,7 +103,7 @@ const CHAPTERS = [
     const g = layer.front;
     let r = 1;
     const toks = {};
-    V.PLAYERS.forEach(p => { toks[p.id] = V.token(g, p.id, ""); });
+    V.PLAYERS.forEach(p => { toks[p.id] = V.token(g, p.id, "", p.role); });
     controls('<div class="btnrow">' +
       '<button class="btn primary" id="lrot"><svg class="i"><use href="#i-rotate"/></svg><span>We won the serve</span></button>' +
       '<button class="btn" id="lrotr">Reset</button></div>');
@@ -149,7 +149,7 @@ const CHAPTERS = [
     const allBoxes = V.el("g", { class:"allboxes" }, layer.back);
     const toks = {};
     for (const z of [1,2,3,4,5,6]) {
-      const t = V.token(g, R1[z], "");
+      const t = V.token(g, R1[z], "", ROLE_OF[R1[z]]);
       t.g.style.cursor = "grab";
       t.g.dataset.zone = z;
       toks[z] = t;
@@ -260,7 +260,7 @@ const CHAPTERS = [
     const r = 1;
     let k = 0, timer = null;
     const toks = {};
-    V.PLAYERS.forEach(p => { toks[p.id] = V.token(g, p.id, ""); });
+    V.PLAYERS.forEach(p => { toks[p.id] = V.token(g, p.id, "", p.role); });
 
     const stepsFor = p => {
       const z = V.zoneOf(p, r), pz = V.playZone(p, r);
@@ -292,7 +292,7 @@ const CHAPTERS = [
       const b = $("lp"); if (b) { b.classList.remove("playing"); $("lp-label").textContent = "Play"; } }
     function play() {
       stop(); k = 0; draw(); $("lp").classList.add("playing"); $("lp-label").textContent = "Stop";
-      const tick = () => { if (k >= 2) { stop(); return; } k++; draw(); timer = setTimeout(tick, 1700); };
+      const tick = () => { k++; draw(); if (k >= 2) { stop(); return; } timer = setTimeout(tick, 1700); };
       timer = setTimeout(tick, 900);
     }
     on($("lctrl"), "click", e => {
@@ -318,7 +318,7 @@ const CHAPTERS = [
     const r = 1;
     let atBase = false;
     const toks = {};
-    V.PLAYERS.forEach(p => { toks[p.id] = V.token(g, p.id, ""); });
+    V.PLAYERS.forEach(p => { toks[p.id] = V.token(g, p.id, "", p.role); });
     const labels = V.el("g", {}, layer.back);
     [[4,"outside"],[3,"middle"],[2,"opposite"],[5,"middle"],[6,"outside"],[1,"setter"]]
       .forEach(([z, s]) => {
@@ -360,7 +360,7 @@ const CHAPTERS = [
     const r = 2;
     let hidden = true;
     const toks = {};
-    V.PLAYERS.forEach(p => { toks[p.id] = V.token(g, p.id, ""); });
+    V.PLAYERS.forEach(p => { toks[p.id] = V.token(g, p.id, "", p.role); });
     const target = V.el("g", { class:"target" }, layer.back);
     V.el("circle", { cx:6*M, cy:0.7*M, r:9 }, target);
     V.txt("text", { x:6*M + 13, y:0.7*M + 4 }, "target", target);
@@ -402,7 +402,7 @@ const CHAPTERS = [
     const r = 1;
     let on2 = true;
     const toks = {};
-    V.PLAYERS.forEach(p => { toks[p.id] = V.token(g, p.id, ""); });
+    V.PLAYERS.forEach(p => { toks[p.id] = V.token(g, p.id, "", p.role); });
     const lib = V.token(g, "L", "lib");
     const BENCH = [-1.1, 6.4];
     V.txt("text", { x:-1.1*M, y:7.7*M, class:"ctxt", "text-anchor":"middle" }, "off court", layer.back);
@@ -448,7 +448,7 @@ const CHAPTERS = [
     const r = 1;
     V.PLAYERS.forEach(p => {
       const pz = V.playZone(p, r);
-      const t = V.token(g, p.id, V.isFront(pz) ? "me" : "");
+      const t = V.token(g, p.id, V.isFront(pz) ? "me" : "", p.role);
       t.move(V.BASE[pz][0], V.BASE[pz][1]);
     });
     controls('<div class="btnrow"><button class="btn primary" id="lgo"><svg class="i"><use href="#i-court"/></svg><span>Open the rotation tracker</span></button></div>');
